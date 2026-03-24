@@ -1,0 +1,40 @@
+task: Survival_prediction
+monitor: c_index
+mode: train
+n_classes: 1
+loss_function: cox
+model_type: ClinoMoE
+
+save_dir: log_new/Multicenter
+fold_csv: data/splits/Multicenter
+info: info/metadata.xlsx
+wsi_dir: data/features
+overwrite: false
+
+modality: ['wsi']
+gc: 32
+num_epochs: 100
+batch_size: 128
+lr: 0.0001
+n_folds: 5
+device: 0
+alpha: 0.5
+scheduler: cosine
+T_max: 20
+eta_min: 0.00001
+optimizer: adamw
+weight_decay: 0.0001
+
+num_workers: 2
+pin_memory: false
+seed: 42
+
+swanlab_mode: online
+
+early_stopping: true
+patience: 10
+warmup: 10
+stop_epoch: 20
+
+lambda_clinic: 1.0
+lambda_domain: 1.0
